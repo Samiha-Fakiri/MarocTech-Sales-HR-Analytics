@@ -1,297 +1,267 @@
 # MarocTech | Sales & HR Analytics Dashboard
 
-**Projet personnel de Business Intelligence réalisé avec Microsoft Power BI**
-
----
+**Projet personnel de Business Intelligence réalisé avec Power BI**
 
 ## 1. Présentation du projet
 
-**MarocTech – Sales & HR Analytics** est un projet personnel de Business Intelligence basé sur le contexte d'une entreprise fictive.
+Ce projet consiste à concevoir un tableau de bord interactif avec Power BI afin d'analyser les performances commerciales et les indicateurs des ressources humaines d'une entreprise fictive appelée **MarocTech**.
 
-L'objectif est de concevoir une solution de reporting interactive permettant d'analyser les performances commerciales et les indicateurs liés aux ressources humaines.
+L'objectif est de transformer des données brutes en informations exploitables pour faciliter le suivi de l'activité commerciale, l'analyse des ventes et le pilotage des ressources humaines.
 
-Ce projet couvre les principales étapes d'un processus de Business Intelligence : préparation des données, contrôle de leur qualité, modélisation relationnelle, développement de mesures DAX et conception de tableaux de bord interactifs.
+Ce projet couvre les principales étapes d'un processus d'analyse décisionnelle : préparation des données, modélisation, création de mesures DAX et conception de tableaux de bord interactifs.
 
 ## 2. Contexte métier et problématique
 
-Le suivi des performances commerciales et des ressources humaines nécessite des indicateurs fiables pour faciliter l'analyse de l'activité et la prise de décision.
+MarocTech est une entreprise fictive utilisée comme contexte métier pour ce projet.
 
-Ce projet vise à répondre aux questions métier suivantes :
+L'entreprise souhaite disposer d'une vision globale de son activité afin de répondre à plusieurs questions :
 
-- Quel est le montant des ventes payées et comment évolue-t-il dans le temps ?
-- Quels produits et clients contribuent le plus aux ventes ?
-- Quelles villes génèrent les meilleures performances commerciales ?
+- Quel est le niveau des ventes réalisées ?
+- Comment évoluent les ventes au fil du temps ?
+- Quels sont les produits, clients et villes qui contribuent le plus aux ventes ?
 - Quelle est la répartition des commandes selon leur statut ?
-- Combien de clients sont actifs ?
-- Comment se répartissent les employés par département ?
-- Quel est le nombre de départs et le taux de turnover ?
-- Quels vendeurs réalisent les meilleures performances commerciales ?
+- Quel est l'effectif de l'entreprise ?
+- Comment suivre les départs et les performances des vendeurs ?
+
+Le tableau de bord a été conçu pour répondre à ces questions à travers des indicateurs clés et des visualisations interactives.
 
 ## 3. Objectifs du projet
 
+Les principaux objectifs sont :
+
 - Préparer et nettoyer les données avec Power Query.
-- Identifier et contrôler les problèmes de qualité des données.
+- Vérifier la qualité et la cohérence des données.
 - Construire un modèle de données relationnel.
-- Développer des indicateurs métier avec DAX.
-- Concevoir un tableau de bord interactif.
-- Analyser les performances commerciales et RH.
-- Mettre en place une règle de sécurité au niveau des lignes (RLS).
+- Créer des indicateurs de performance avec DAX.
+- Analyser les ventes selon plusieurs dimensions.
+- Suivre les principaux indicateurs des ressources humaines.
+- Concevoir un rapport interactif et facile à utiliser.
+- Mettre en place une sécurité au niveau des lignes (RLS).
 
 ## 4. Sources et structure des données
 
-Le projet repose sur cinq fichiers CSV sources contenant les données commerciales et les informations relatives aux ressources humaines.
+Le projet repose sur cinq fichiers CSV contenant les données utilisées dans l'analyse.
 
-| Fichier source | Description |
+| Fichier | Description |
 |---|---|
-| `clients.csv` | Informations sur les clients, leurs segments et leurs villes |
-| `departements.csv` | Référentiel des départements |
-| `produits.csv` | Informations sur les produits et leurs prix unitaires |
-| `ventes.csv` | Transactions commerciales, quantités, dates et statuts des commandes |
-| `employes.csv` | Informations sur les employés et leurs dates de départ |
+| `clients.csv` | Informations sur les clients et leurs villes |
+| `departements.csv` | Informations sur les départements |
+| `produits.csv` | Informations sur les produits et leurs prix |
+| `ventes.csv` | Informations sur les ventes et les commandes |
+| `employes.csv` | Informations sur les employés et les vendeurs |
 
-Une sixième table, `DimDate`, a été créée directement dans Power BI afin de faciliter les analyses temporelles.
+Une table calendrier `DimDate` a également été créée directement dans Power BI afin de faciliter l'analyse temporelle.
 
 ## 5. Préparation et qualité des données
 
 La préparation des données a été réalisée avec **Power Query**.
 
-Les principales opérations effectuées :
+Les principales opérations effectuées sont :
 
-- Analyse de la structure et des types de données.
-- Identification et suppression des doublons exacts.
-- Contrôle des valeurs manquantes et des valeurs nulles.
-- Standardisation des valeurs textuelles et des noms de villes.
-- Vérification des identifiants et des colonnes numériques.
-- Contrôle des quantités négatives.
-- Conservation des différents statuts de commandes.
-- Vérification des informations relatives aux employés.
+- Vérification des types de données.
+- Suppression des doublons exacts dans la table des ventes.
+- Harmonisation des valeurs textuelles, notamment les noms des villes.
+- Vérification des valeurs manquantes.
+- Contrôle des valeurs numériques et des quantités négatives.
+- Préparation des tables pour la modélisation.
 
-### Contrôles réalisés sur la table Ventes
+### Quelques contrôles réalisés sur les ventes
 
-| Indicateur | Résultat |
-|---|---:|
-| Nombre initial de lignes | 3 015 |
-| Doublons exacts supprimés | 15 |
-| Nombre final de lignes | 3 000 |
-| Commandes payées | 1 855 |
-| Commandes en attente | 569 |
-| Commandes annulées | 576 |
-| Identifiants employés manquants | 50 |
-
-**Points d'attention :**
-
-- Les 50 identifiants employés manquants ont été conservés sans attribution artificielle.
-- Les quantités négatives ont été conservées pour une interprétation métier complémentaire.
-- Les commandes payées, en attente et annulées sont conservées afin de permettre une analyse complète des statuts.
+- Nombre initial de lignes : 3 015.
+- Nombre de lignes après suppression des doublons exacts : 3 000.
+- Nombre de commandes payées : 1 855.
+- Nombre de commandes en attente : 569.
+- Nombre de commandes annulées : 576.
+- 50 valeurs manquantes dans `EmployeID` ont été conservées, sans création d'identifiants artificiels.
+- Les quantités négatives ont été conservées pour ne pas modifier les données sans validation de leur signification métier.
 
 ## 6. Modélisation des données
 
-Un modèle relationnel a été construit dans Power BI afin de structurer les différentes tables et faciliter leur exploitation.
+Le modèle de données a été construit dans Power BI à partir des tables suivantes :
 
-La dimension calendrier `DimDate` a été créée dans Power BI pour permettre les analyses par année, mois et trimestre.
+- `Ventes`
+- `Produits`
+- `Clients`
+- `Employes`
+- `Departements`
+- `DimDate`
 
-Elle comprend notamment les colonnes suivantes :
+Les relations entre les tables permettent d'analyser les ventes selon les clients, les produits, les employés, les départements et les périodes.
 
-- Date
+La table `DimDate` a été créée dans Power BI avec les informations suivantes :
+
 - Année
 - Numéro du mois
-- Nom du mois
+- Nom du mois en français
 - Trimestre
 
-La relation principale relie `DimDate[Date]` à `Ventes[DateVente]` :
-
-- Cardinalité : un-à-plusieurs (1:*)
-- Relation active.
-- Sens de filtrage : simple.
-
-Le nom du mois est trié par numéro du mois afin de garantir un ordre chronologique correct dans les visualisations.
+Une relation active de type un-à-plusieurs a été mise en place entre `DimDate[Date]` et `Ventes[DateVente]`.
 
 ## 7. Développement des mesures DAX
 
-Des mesures DAX ont été développées pour calculer les principaux indicateurs commerciaux et RH.
+Des mesures DAX ont été créées pour calculer les indicateurs nécessaires à l'analyse commerciale et RH.
 
-### Indicateurs commerciaux
+### Mesures de ventes et de commandes
 
-- `Total_Ventes`
 - `Ventes Payées`
 - `Ventes N-1`
 - `Ventes YTD`
 - `Croissance %`
-- `Ecart`
-- `Commandes Payées`
-- `Nb Commandes Annulées`
-- `Nb Commandes Total`
 - `Panier Moyen Payé`
+- `Commandes Payées`
+- `Nb Commandes Total`
+- `Nb Commandes Annulées`
 - `Taux d'Annulation`
+- `Ventes Rabat`
 - `Moyenne_quantite`
 - `% du Total`
-- `Ventes Rabat`
-
-### Indicateurs clients et vendeurs
-
 - `Clients Actifs`
 - `NB Clients`
 - `Meilleur Vendeur`
 
-### Indicateurs RH
+### Mesures des ressources humaines
 
 - `Effectif`
 - `Nb Depart`
 - `Taux Turnover`
+- `Ecart`
 
-### Distinction entre Total_Ventes et Ventes Payées
-
-La mesure `Total_Ventes` calcule le montant à partir des quantités et des prix unitaires :
-
-```DAX
-Total_Ventes =
-SUMX(
-    Ventes,
-    Ventes[Quantite] * RELATED(Produits[PrixUnitaire])
-)
-```
-
-Cette mesure ne contient aucun filtre sur le statut. Elle inclut donc les commandes payées, en attente et annulées.
-
-La mesure `Ventes Payées` permet, quant à elle, d'analyser uniquement les commandes dont le statut est `Payée`.
-
-Le montant de `Total_Ventes` ne doit pas être interprété automatiquement comme un montant encaissé.
+Ces mesures permettent de suivre les indicateurs clés et d'analyser les résultats selon les filtres et les dimensions du rapport.
 
 ## 8. Conception du tableau de bord
 
 Le rapport Power BI est organisé en trois pages complémentaires.
 
-### Page 1 – Vue d'ensemble des ventes
+### 8.1 Vue d'ensemble des ventes
 
-**Objectif :** suivre les principaux indicateurs de performance commerciale.
+Cette page présente une vision globale des performances commerciales à travers les indicateurs clés :
 
-**KPI principaux :**
-- Ventes Payées
-- Commandes Payées
-- Panier Moyen Payé
-- Clients Actifs
+- Ventes payées
+- Commandes payées
+- Panier moyen payé
+- Clients actifs
 
-**Visualisations :**
-- Évolution mensuelle des ventes.
-- Répartition des ventes par catégorie de produits.
-- Top 5 des clients.
-- Répartition des commandes par statut.
-
-**Filtres interactifs :** Année et Ville.
-
-### Page 2 – Analyse détaillée des ventes
-
-**Objectif :** approfondir l'analyse des performances par produit, client et zone géographique.
-
-**Visualisations :**
-- Ventes par ville.
-- Top 5 des produits.
-- Ventes par segment de clients.
-- Analyse croisée des ventes par ville et catégorie de produits.
-
-**Filtres interactifs :** Année et Ville.
-
-### Page 3 – Ressources humaines et vendeurs
-
-**Objectif :** suivre les indicateurs RH et analyser les performances commerciales des vendeurs.
-
-**KPI principaux :**
-- Effectif
-- Nombre de départs
-- Taux de turnover
-
-**Visualisations :**
-- Répartition des employés par département.
-- Analyse des ventes par vendeur.
-
-**Filtre interactif :** Département.
-
-## 9. Aperçu du tableau de bord
-
-### Vue d'ensemble des ventes
+Elle comprend également l'évolution mensuelle des ventes, les ventes par catégorie de produits, le Top 5 des clients et la répartition des commandes par statut.
 
 ![Vue d'ensemble des ventes](Vue.PNG)
 
-### Analyse détaillée des ventes
+### 8.2 Analyse détaillée des ventes
+
+Cette page permet d'approfondir l'analyse commerciale selon plusieurs dimensions :
+
+- Ventes par ville.
+- Top 5 des produits.
+- Ventes par segment de clientèle.
+- Analyse croisée des ventes par ville et catégorie de produits.
 
 ![Analyse détaillée des ventes](Analyse.PNG)
 
-### Ressources humaines et vendeurs
+### 8.3 Ressources humaines et vendeurs
+
+Cette page est consacrée au suivi des ressources humaines et à l'analyse des performances des vendeurs.
+
+Elle présente notamment :
+
+- L'effectif total.
+- Le nombre de départs.
+- Le taux de turnover.
+- La répartition des employés par département.
+- Les ventes par vendeur.
 
 ![Ressources humaines et vendeurs](RHP.PNG)
+
+## 9. Interactivité et filtres
+
+Des segments (slicers) ont été intégrés afin de permettre une exploration dynamique des données.
+
+Les filtres disponibles comprennent notamment :
+
+- Année
+- Ville
+- Département
+
+Les visualisations et les indicateurs s'adaptent aux sélections effectuées par l'utilisateur.
 
 ## 10. Sécurité des données – Row-Level Security (RLS)
 
 Une règle de sécurité au niveau des lignes (RLS) a été créée dans Power BI Desktop.
 
-**Nom du rôle :** `Rabat`
+Un rôle nommé `Rabat` a été configuré avec la condition suivante :
 
-**Expression DAX :**
+`[Ville] = "Rabat"`
 
-```DAX
-[Ville] = "Rabat"
-```
+La règle a été testée dans Power BI Desktop à l'aide de la fonctionnalité **View as**.
 
-Cette règle permet de limiter les données visibles aux clients associés à la ville de Rabat lorsque le rôle est activé.
-
-La règle a été testée dans Power BI Desktop avec la fonctionnalité **View as**.
-
-Le rapport a été publié sur Power BI Service. L'affectation des utilisateurs au rôle dans le Service reste à finaliser.
+L'affectation des utilisateurs et les tests de sécurité dans Power BI Service restent à finaliser.
 
 ## 11. Technologies et outils utilisés
 
-| Technologie | Utilisation |
+| Outil / Technologie | Utilisation |
 |---|---|
-| Microsoft Power BI | Création des tableaux de bord |
-| Power Query | Nettoyage et transformation des données |
-| DAX | Création des mesures et indicateurs KPI |
-| Modélisation relationnelle | Organisation des tables |
+| Power BI Desktop | Modélisation et création des tableaux de bord |
+| Power Query | Préparation et nettoyage des données |
+| DAX | Création des mesures et indicateurs |
+| CSV | Sources de données |
 | Power BI Service | Publication du rapport |
-| GitHub | Hébergement et présentation du projet |
+| GitHub | Versionnement et présentation du projet |
 
-## 12. Structure du dépôt
+## 12. Structure du dépôt GitHub
+
+Les fichiers du projet sont organisés directement à la racine du dépôt.
 
 ```text
-MarocTech/
+MarocTech-Sales-HR-Analytics/
 │
-├── 01_Data/
-│   ├── clients.csv
-│   ├── departements.csv
-│   ├── produits.csv
-│   ├── ventes.csv
-│   └── employes.csv
+├── clients.csv
+├── departements.csv
+├── produits.csv
+├── ventes.csv
+├── employes.csv
 │
-├── 02_PowerBI/
-│   └── MarocTech.pbix
+├── MarocTech.pbix
 │
-├── 04_Screenshots/
-│   ├── Vue.PNG
-│   ├── Analyse.PNG
-│   └── RHP.PNG
+├── Vue.PNG
+├── Analyse.PNG
+├── RHP.PNG
 │
 └── README.md
 ```
 
 ## 13. Compétences mobilisées
 
-- Préparation et nettoyage des données.
+La réalisation de ce projet a permis de mobiliser les compétences suivantes :
+
+**Business Intelligence et Data Analytics**
+- Analyse des données commerciales et RH.
+- Création de KPI et suivi des performances.
+- Data Visualization.
+- Analyse multidimensionnelle.
+
+**Préparation et modélisation des données**
+- Nettoyage et transformation avec Power Query.
 - Contrôle de la qualité des données.
 - Modélisation relationnelle.
-- Langage DAX et création de KPI.
-- Analyse des performances commerciales.
-- Analyse des indicateurs RH.
-- Conception de tableaux de bord interactifs.
-- Publication et sécurité des rapports Power BI.
+- Création d'une table calendrier.
+
+**Analyse avec DAX**
+- Création de mesures.
+- Calculs de périodes et comparaisons temporelles.
+- Analyse des ventes et des indicateurs RH.
+- Utilisation de filtres et de contextes d'analyse.
+
+**Autres compétences**
+- Publication d'un rapport Power BI.
+- Mise en place de RLS.
+- Organisation d'un projet sur GitHub.
 
 ## 14. Conclusion
 
-Ce projet m'a permis de mettre en pratique les différentes étapes d'un processus de Business Intelligence, depuis la préparation des données jusqu'à la conception d'un tableau de bord interactif.
+Ce projet représente une mise en pratique des compétences en Data Analytics et Business Intelligence.
 
-Il m'a également permis de développer mes compétences en Power Query, DAX, modélisation des données et analyse métier.
+Il m'a permis de travailler sur différentes étapes d'un projet décisionnel, depuis la préparation des données jusqu'à la création d'un tableau de bord interactif, en passant par la modélisation et le développement de mesures DAX.
+
+Il constitue une réalisation personnelle dans le cadre de mon apprentissage et de mon développement de compétences en analyse de données et Business Intelligence.
 
 ---
 
-**Type de projet :** Projet personnel  
-**Domaine :** Data Analytics & Business Intelligence  
-**Entreprise étudiée :** Entreprise fictive  
-**Outil principal :** Microsoft Power BI
+**Projet réalisé à des fins d'apprentissage et de portfolio. MarocTech est une entreprise fictive.**
