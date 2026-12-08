@@ -210,15 +210,15 @@ Le rapport Power BI est organisé en trois pages complémentaires.
 
 ### Vue d'ensemble des ventes
 
-![Vue d'ensemble des ventes](04_Screenshots/Vue.PNG)
+![Vue d'ensemble des ventes](ScreenShots/Vue.PNG)
 
 ### Analyse détaillée des ventes
 
-![Analyse détaillée des ventes](04_Screenshots/Analyse.PNG)
+![Analyse détaillée des ventes](ScreenShots/Analyse.PNG)
 
 ### Ressources humaines et vendeurs
 
-![Ressources humaines et vendeurs](04_Screenshots/RHP.PNG)
+![Ressources humaines et vendeurs](ScreenShots/RHP.PNG)
 
 ## 10. Sécurité des données – Row-Level Security (RLS)
 
