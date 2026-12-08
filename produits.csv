@@ -1,0 +1,11 @@
+﻿ProduitID,NomProduit,Categorie,PrixUnitaire
+1,Laptop,Informatique,7500
+2,Souris,Informatique,150
+3,Clavier,Informatique,250
+4,Ecran,Informatique,1800
+5,Bureau,Mobilier,2200
+6,Chaise,Mobilier,900
+7,Armoire,Mobilier,3000
+8,Cahier,Fournitures,25
+9,Stylos,Fournitures,15
+10,Imprimante,Fournitures,1600

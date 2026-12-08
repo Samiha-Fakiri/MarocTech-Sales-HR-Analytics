@@ -1,0 +1,26 @@
+﻿EmployeID,NomEmploye,DepartementID,DateEmbauche,DateDepart,Salaire
+1,Salma Idrissi,1,2022-07-31,,4193
+2,Omar Bennani,1,2023-09-13,2025-03-02,11920
+3,Reda Benjelloun,1,2024-05-02,,7274
+4,Sara Bennani,4,2023-01-03,,11184
+5,Omar Alami,1,2020-12-31,,4888
+6,Nadia Fassi,3,2022-06-08,,8966
+7,Laila Idrissi,3,2020-08-24,,6086
+8,Hamza Benjelloun,1,2023-12-22,,9626
+9,Salma Berrada,4,2024-02-28,,7533
+10,Laila Berrada,1,2023-09-22,,9434
+11,Omar Benjelloun,5,2020-09-12,,6533
+12,Meryem Chraibi,4,2022-04-16,,8541
+13,Khalid Tazi,1,2021-01-27,,9042
+14,Sara Chraibi,3,2021-09-08,,6350
+15,Laila Berrada,1,2022-05-30,,7809
+16,Hamza Lahlou,2,2022-06-24,,10502
+17,Omar Benjelloun,5,2024-02-16,2024-11-28,9438
+18,Salma Chraibi,4,2023-06-22,,5840
+19,Salma Lahlou,5,2021-02-11,2021-10-16,9007
+20,Reda Sebti,5,2024-04-22,2025-12-15,5592
+21,Khalid Idrissi,4,2023-11-27,,5208
+22,Youssef Fassi,4,2023-11-09,2025-12-15,5792
+23,Sara Benjelloun,1,2023-11-26,,6041
+24,Imane Benjelloun,5,2020-09-05,,8578
+25,Imane Sebti,3,2021-10-11,,10676
