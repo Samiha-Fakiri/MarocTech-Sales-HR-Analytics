@@ -212,19 +212,16 @@ Les fichiers du projet sont organisés directement à la racine du dépôt.
 ```text
 MarocTech-Sales-HR-Analytics/
 │
+├── Analyse.PNG
+├── MarocTech.pbix
+├── README.md
+├── RHP.PNG
+├── Vue.PNG
 ├── clients.csv
 ├── departements.csv
-├── produits.csv
-├── ventes.csv
 ├── employes.csv
-│
-├── MarocTech.pbix
-│
-├── Vue.PNG
-├── Analyse.PNG
-├── RHP.PNG
-│
-└── README.md
+├── produits.csv
+└── ventes.csv
 ```
 
 ## 13. Compétences mobilisées
